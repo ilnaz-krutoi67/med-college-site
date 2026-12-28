@@ -1,0 +1,116 @@
+{
+  "publications": [
+    {
+      "kind": "slide",
+      "title": "Набережночелнинский\nмедицинский колледж",
+      "title_tt": "Яр Чаллы\nмедицина көллияте",
+      "label": "Республика Татарстан  ·  С 1978 года",
+      "label_tt": "Татарстан Республикасы  ·  1978 елдан",
+      "cover": "/images/student.webp"
+    },
+    {
+      "kind": "slide",
+      "title": "Расписание занятий\nи экзаменов",
+      "title_tt": "Дәресләр һәм\nимтиханнар расписаниесе",
+      "label": "Студентам",
+      "label_tt": "Студентларга",
+      "cover": "/images/study.webp",
+      "url": "https://www.nabmedkoll.ru/index.php/studentu/raspisanie-zanyatij"
+    },
+    {
+      "kind": "slide",
+      "title": "Пять медалей\nна чемпионате\n«Профессионалы»",
+      "title_tt": "«Профессионаллар»\nчемпионатында\nбиш медаль",
+      "label": "Достижения колледжа",
+      "label_tt": "Көллият казанышлары",
+      "cover": "/images/champs.jpg",
+      "url": "https://www.nabmedkoll.ru/index.php/novosti/2582-chempionat"
+    },
+    {
+      "kind": "news",
+      "title": "Пять медалей на чемпионате «Профессионалы»",
+      "title_tt": "«Профессионаллар» чемпионатында биш медаль",
+      "url": "https://www.nabmedkoll.ru/index.php/novosti/2582-chempionat",
+      "cover": "/images/champs.jpg",
+      "date": "2026-12-09"
+    },
+    {
+      "kind": "news",
+      "title": "Всероссийский конкурс «Безграничные возможности»",
+      "title_tt": "«Чиксез мөмкинлекләр» Бөтенроссия бәйгесе",
+      "url": "https://www.nabmedkoll.ru/index.php/novosti/2579-bezgranichnye-vozmozhnosti",
+      "cover": "/images/possibilities.jpg",
+      "date": "2026-10-27"
+    },
+    {
+      "kind": "news",
+      "title": "Горячая линия по профилактике гриппа и ОРВИ",
+      "title_tt": "Грипп һәм ОРВИны кисәтү буенча кайнар линия",
+      "url": "https://www.nabmedkoll.ru/index.php/novosti/2577-profilaktiki-grippa-i-orvi",
+      "cover": "/images/study.webp",
+      "date": "2026-09-23"
+    },
+    {
+      "kind": "notice",
+      "title": "Приказы о зачислении в колледж",
+      "title_tt": "Көллияткә кабул итү турында боерыклар",
+      "url": "https://www.nabmedkoll.ru/index.php/priemnaya-komissiya/prikazy-o-zachislenii"
+    },
+    {
+      "kind": "notice",
+      "title": "График ликвидации академической задолженности",
+      "title_tt": "Академик бурычларны бетерү графигы",
+      "url": "https://www.nabmedkoll.ru/index.php/studentu/grafik-likvidaczii-akademicheskoj-zadolzhennosti"
+    },
+    {
+      "kind": "notice",
+      "title": "Как заказать справку об обучении",
+      "title_tt": "Уку турында белешмәне ничек алырга",
+      "url": "https://www.nabmedkoll.ru/index.php/studentu/zakaz-spravok"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Устав Набережночелнинского медицинского колледжа",
+      "title_tt": "Яр Чаллы медицина көллияте уставы",
+      "category": "basic",
+      "url": "https://www.nabmedkoll.ru/images/stories/2023-2024/ustav2024.pdf"
+    },
+    {
+      "title": "Выписка из реестра лицензий на образовательную деятельность",
+      "title_tt": "Белем бирү эшчәнлегенә лицензияләр реестрыннан өземтә",
+      "category": "basic",
+      "url": "https://www.nabmedkoll.ru/images/stories/vypiska-iz-reestra-licenzij-l035-01272-16-00371571.pdf"
+    },
+    {
+      "title": "Выписка из реестра государственной аккредитации",
+      "title_tt": "Дәүләт аккредитациясе реестрыннан өземтә",
+      "category": "basic",
+      "url": "https://www.nabmedkoll.ru/images/stories/reestrovaya-vypiska-akkreditaciya.pdf"
+    },
+    {
+      "title": "Правила внутреннего распорядка для обучающихся",
+      "title_tt": "Укучылар өчен эчке тәртип кагыйдәләре",
+      "category": "local",
+      "url": "https://www.nabmedkoll.ru/images/stories/2023-2024/la/pravila_vnutrennego_rasporadka_studentov.pdf"
+    },
+    {
+      "title": "Правила внутреннего трудового распорядка работников",
+      "title_tt": "Хезмәткәрләр өчен эчке хезмәт тәртибе кагыйдәләре",
+      "category": "local",
+      "url": "https://www.nabmedkoll.ru/images/stories/2023-2024/la/pravila_vnutrennego_rasporadka_rabotniki.pdf"
+    },
+    {
+      "title": "Коллективный договор",
+      "title_tt": "Күмәк шартнамә",
+      "category": "local",
+      "url": "https://www.nabmedkoll.ru/images/stories/2023-2024/la/kol_dog.pdf"
+    },
+    {
+      "title": "Отчёт о самообследовании за 2025 год",
+      "title_tt": "2025 ел өчен үзтикшерү хисабы",
+      "category": "reports",
+      "url": "https://www.nabmedkoll.ru/images/stories/2025-2026/analiz2025.pdf"
+    }
+  ]
+}
