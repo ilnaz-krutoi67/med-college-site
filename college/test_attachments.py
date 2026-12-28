@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
+from django.urls import reverse
 from PIL import Image
 
 from .attachments import Attachment, validate_attachment
@@ -97,14 +98,14 @@ class AttachmentTests(TestCase):
     def test_admin_links_use_checked_route(self):
         self.item.save()
         self.client.force_login(get_user_model().objects.create_superuser(username="editor"))
-        response = self.client.get(f"/admin/college/page/{self.page.pk}/change/")
+        response = self.client.get(reverse("admin:college_page_change", args=[self.page.pk]))
         self.assertContains(response, 'name="attachments-0-file"')
         self.assertContains(response, self.item.url)
         self.assertNotContains(response, self.item.file.url)
 
     def test_staff_upload_through_page_editor(self):
         self.client.force_login(get_user_model().objects.create_superuser(username="editor"))
-        url = f"/admin/college/page/{self.page.pk}/change/"
+        url = reverse("admin:college_page_change", args=[self.page.pk])
         fields = {key: getattr(self.page, key) for key in
                   ("section", "slug", "title", "title_tt", "body", "body_tt", "position")}
         fields.update({

@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
+from django.urls import reverse
 
 from .models import MenuLink, MenuSection, Page, SiteBlock, SiteLabel
 from .siteblocks import menu_url, public_blocks
@@ -37,11 +38,11 @@ class SiteBlockTests(TestCase):
     def test_admin_edits_reach_site(self):
         self.client.force_login(get_user_model().objects.create_superuser(username="editor"))
         row = MenuSection.objects.get(key="students")
-        result = self.client.post(f"/admin/college/menusection/{row.pk}/change/", {
+        result = self.client.post(reverse("admin:college_menusection_change", args=[row.pk]), {
             "title": "Студентам", "title_tt": "Студентларга", "position": 0,
         })
         self.assertEqual(result.status_code, 302)
-        url = "/admin/college/menulink/add/"
+        url = reverse("admin:college_menulink_add")
         form = dict(section="students", position=0, published="on",
                     title="Контакты", title_tt="Элемтә", url="/contacts/")
         self.assertEqual(self.client.post(url, form).status_code, 302)

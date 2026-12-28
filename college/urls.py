@@ -115,11 +115,12 @@ urlpatterns = [
     path("api/feedback/", feedback),
     path("attachments/<int:pk>/", attachment_file),
     path("data.json", content),
-    path("admin/", admin.site.urls),
     re_path(r"^(?:contacts|partners|sitemap|terms|privacy|cookies|consent|news|announcements)/$", index),
     re_path(r"^(?P<section>news|announcements)/(?P<pk>[0-9]{1,9})/$", index),
     re_path(rf"^(?P<section>{sections})/(?:(?P<slug>[-a-zA-Z0-9_]+)/)?$", index),
 ]
+if settings.ADMIN_PATH and settings.ADMIN_IPS:
+    urlpatterns.append(path(settings.ADMIN_PATH + "/", admin.site.urls))
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("font/woff2", ".woff2")
 if settings.LOCAL_PREVIEW:

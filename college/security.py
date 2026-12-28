@@ -1,3 +1,6 @@
+from ipaddress import ip_address
+
+from django.conf import settings
 from django.core.cache import cache
 from django.http import HttpResponse, JsonResponse
 from django.utils.crypto import salted_hmac
@@ -24,7 +27,16 @@ def limited(request, name, maximum, seconds):
 
 def protect(get_response):
     def middleware(request):
-        if (request.path == "/admin/login/" and request.method == "POST"
+        prefix = "/" + settings.ADMIN_PATH
+        path = request.path_info
+        editor = bool(settings.ADMIN_PATH) and (path == prefix or path.startswith(prefix + "/"))
+        try:
+            allowed = editor and str(ip_address(request.META.get("REMOTE_ADDR", ""))) in settings.ADMIN_IPS
+        except ValueError:
+            allowed = False
+        if editor and not allowed:
+            response = HttpResponse(status=404)
+        elif (editor and path == prefix + "/login/" and request.method == "POST"
                 and limited(request, "admin", 12, 300)):
             response = HttpResponse("Слишком много попыток. Повторите через пять минут.", status=429)
             response["Retry-After"] = "300"
@@ -37,7 +49,10 @@ def protect(get_response):
             response = get_response(request)
         response.setdefault("Content-Security-Policy", POLICY)
         response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
-        if request.path.startswith(("/admin/", "/api/", "/media/", "/attachments/", "/documents/")) or request.path == "/data.json":
+        if editor:
+            response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+            response["Referrer-Policy"] = "same-origin"
+        if editor or path.startswith(("/api/", "/media/", "/attachments/", "/documents/")) or path == "/data.json":
             response["Cache-Control"] = "private, no-store"
         return response
 
